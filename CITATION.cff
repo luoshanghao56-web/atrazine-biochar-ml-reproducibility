@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this dataset or workflow, please cite the associated manuscript."
+title: "Atrazine adsorption by biochar: complete reproducibility source code"
+type: software
+authors:
+  - family-names: Luo
+    given-names: Shanghao
+repository-code: "https://github.com/luoshanghao56-web/atrazine-biochar-ml-reproducibility"
+license: MIT
+version: "2026.09.15"
+date-released: 2026-09-15

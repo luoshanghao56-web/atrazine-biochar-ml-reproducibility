@@ -1,0 +1,17 @@
+﻿Field,Definition,Unit,Role
+ID,Unique observation identifier,-,Identifier
+System_ID,Encoded biochar preparation-system identifier,-,Grouped validation / tracing
+Temp,Pyrolysis temperature,°C,Model input
+t_res,Pyrolysis residence time,h,Model input
+SSA,Specific surface area,m² g⁻¹,Model input
+TPV,Total pore volume,cm³ g⁻¹,Model input
+APD,Average pore diameter,nm,Model input
+"C, H, O, N",Elemental contents,%,Model inputs
+H/C,Atomic hydrogen-to-carbon ratio,-,Model input
+O/C,Atomic oxygen-to-carbon ratio,-,Model input
+(O+N)/C,Combined oxygen- and nitrogen-to-carbon atomic ratio,-,Model input
+C₀,Initial atrazine concentration,mg L⁻¹,Model input
+Dose,Source-reported biochar mass,mg,Model input
+pH,Initial solution pH,-,Model input
+t,Adsorption contact time,h,Model input
+qₑ,Experimental equilibrium adsorption capacity,mg g⁻¹,Prediction target

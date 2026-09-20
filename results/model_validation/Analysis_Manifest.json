@@ -1,0 +1,31 @@
+{
+  "records": 190,
+  "systems": 149,
+  "features": [
+    "Temp",
+    "t_res",
+    "SSA",
+    "TPV",
+    "APD",
+    "C",
+    "H",
+    "O",
+    "N",
+    "H/C",
+    "O/C",
+    "(O+N)/C",
+    "C0",
+    "Dose",
+    "PH",
+    "t"
+  ],
+  "target": "qe (mg/g)",
+  "feedstock_in_model": false,
+  "exact_predictor_duplicates_remaining": 0,
+  "Bayesian_evaluations_per_search": 100,
+  "Bayesian_initial_random_evaluations": 20,
+  "Bayesian_sequential_evaluations": 80,
+  "Bayesian_surrogate": "Random forest; expected improvement acquisition",
+  "base_seed": 20260912,
+  "selection_rule": "Training-only cross-validation; no test or outer fold used"
+}

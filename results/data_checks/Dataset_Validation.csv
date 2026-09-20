@@ -1,0 +1,7 @@
+﻿Check,Observed,Expected,Passed
+Model-development records,190,190,True
+Sequential observation IDs,1,1,True
+Experimental systems,149,149,True
+Numerical predictors,16,16,True
+Missing predictor/target values,0,0,True
+Exact predictor duplicates,0,0,True

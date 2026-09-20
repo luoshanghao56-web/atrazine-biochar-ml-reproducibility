@@ -1,0 +1,5 @@
+﻿Model,Key optimized parameters,Budget and objective
+RF,"Trees, depth, feature fraction, minimum split/leaf size",20 random + 80 Bayesian updates; mean five-fold training-CV R²
+XGBoost,"Trees, learning rate, depth, child weight, row/feature fractions, α/λ, γ",20 random + 80 Bayesian updates; mean five-fold training-CV R²
+GBR,"Trees, learning rate, depth, split/leaf size, subsampling, feature fraction",20 random + 80 Bayesian updates; mean five-fold training-CV R²
+LightGBM,"Trees, learning rate, leaves, depth, child samples, row/feature fractions, α/λ",20 random + 80 Bayesian updates; mean five-fold training-CV R²

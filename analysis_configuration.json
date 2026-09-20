@@ -1,0 +1,37 @@
+{
+  "python_version": "3.12.14",
+  "base_random_seed": 20260912,
+  "model_development_records": 190,
+  "experimental_systems": 149,
+  "target": "qe (mg/g)",
+  "predictors": [
+    "Temp", "t_res", "SSA", "TPV", "APD", "C", "H", "O", "N",
+    "H/C", "O/C", "(O+N)/C", "C0", "Dose", "PH", "t"
+  ],
+  "feedstock_used_as_predictor": false,
+  "categorical_encoding": "none; all 16 predictors are numerical",
+  "preprocessing": "median imputer and Z-score scaler fitted inside each training fold; the frozen 190-record table has no missing predictor values",
+  "candidate_models": ["RF", "XGBoost", "GBR", "LightGBM"],
+  "record_level_validation": "10 repeated random 8:2 splits with five-fold training-only CV",
+  "system_level_validation": "10 repeated System_ID-disjoint 8:2 splits with five-fold GroupKFold tuning",
+  "bayesian_search": {
+    "configurations_per_search": 100,
+    "initial_random_configurations": 20,
+    "bayesian_guided_configurations": 80,
+    "objective": "mean cross-validation R2"
+  },
+  "final_model": "XGBoost",
+  "model_selection_rule": "highest mean training-only internal CV R2; held-out test metrics were not used",
+  "main_shap": "one final XGBoost refitted on all 190 records; one TreeSHAP point per record and feature",
+  "pdp_grid": "5th to 95th percentile of each original-unit predictor",
+  "conformal_method": "standard and uncertainty-scaled split conformal prediction",
+  "conformal_repetitions": 10,
+  "record_level_conformal_sizes": {
+    "proper_training": 114,
+    "calibration": 38,
+    "test": 38
+  },
+  "conformal_beta": 1.0,
+  "lower_interval_bound_truncated_at_zero": true,
+  "residual_definition": "observed minus predicted"
+}

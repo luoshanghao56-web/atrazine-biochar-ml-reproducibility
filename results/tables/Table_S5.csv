@@ -1,0 +1,7 @@
+﻿Partition / method,Nominal,Coverage,Mean width (mg·g-1)
+"Record-level, standard",90%,0.932 ± 0.053,48.33 ± 15.33
+"Record-level, uncertainty-scaled",90%,0.924 ± 0.053,44.49 ± 21.99
+"Record-level, standard",95%,0.987 ± 0.019,71.67 ± 16.10
+"Record-level, uncertainty-scaled",95%,0.987 ± 0.028,72.55 ± 24.51
+"System_ID-disjoint, standard",95%,0.960 ± 0.058,79.58 ± 22.68
+"System_ID-disjoint, uncertainty-scaled",95%,0.948 ± 0.065,67.61 ± 27.11

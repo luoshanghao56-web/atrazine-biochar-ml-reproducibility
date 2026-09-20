@@ -1,0 +1,2 @@
+﻿Analysis,Mean_Spearman_rank_correlation_with_final,SD_Spearman_rank_correlation_with_final,Top5_features_with_frequency_ge_0_80
+Ten record-level 8:2 training subsets; fixed training-selected XGBoost configuration,0.8717647058823529,0.0464461754357722,H/C; SSA; PH
