@@ -115,31 +115,32 @@ def complete_pdp(frame: pd.DataFrame, pipe: Pipeline) -> None:
         ax.tick_params(labelsize=7.5)
         ax.grid(False)
     pd.DataFrame(values_output).to_csv(
-        DATA / "Figure_S2_Final_XGBoost_Complete_16_PDP_Values.csv",
+        DATA / "Figure_S5_Final_XGBoost_Complete_16_PDP_Values.csv",
         index=False, encoding="utf-8-sig",
     )
     fig.suptitle("Complete Partial Dependence Plots of the Final XGBoost Model",
                  fontsize=16, fontweight="bold")
-    save(fig, "Figure_S2")
+    save(fig, "Figure_S5")
 
 
 def validation_robustness() -> None:
     specifications = [
-        ("Record-level\n10×8:2", core.OUTDIR / "record_random_summary.csv"),
-        ("System-level\n10×8:2", core.OUTDIR / "system_grouped_summary.csv"),
+        ("Record-level\n10×8:2", core.OUTDIR / "record_random_summary.csv", "Model", "R2_SD"),
+        ("System-level\n10×8:2", core.OUTDIR / "system_grouped_summary.csv", "Model", "R2_SD"),
+        ("Source-level\n10×5-fold", OUT / "source_grouped_validation" / "aggregate.csv", "Method", "R2_sd"),
     ]
-    fig, axes = plt.subplots(1, 2, figsize=(9.4, 4.4), constrained_layout=True)
-    for ax, (title, path) in zip(axes, specifications):
-        table = pd.read_csv(path, encoding="utf-8-sig").set_index("Model").loc[core.MODELS].reset_index()
-        ax.bar(table["Model"], table["R2_mean"], yerr=table["R2_SD"],
-               color=[MODEL_COLORS[name] for name in table["Model"]],
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.4), constrained_layout=True)
+    for ax, (title, path, key, sd_column) in zip(axes, specifications):
+        table = pd.read_csv(path, encoding="utf-8-sig").set_index(key).loc[core.MODELS].reset_index()
+        ax.bar(table[key], table["R2_mean"], yerr=table[sd_column],
+               color=[MODEL_COLORS[name] for name in table[key]],
                alpha=.75, capsize=4, edgecolor="white")
         ax.axhline(0, color="black", lw=1)
         ax.set_title(title)
         ax.set_ylabel(r"$R^2$ (mean ± SD)")
         ax.tick_params(axis="x", rotation=20)
         ax.grid(False)
-    fig.suptitle("Performance under Record- and System-Level Validation",
+    fig.suptitle("Performance under Record-, System-, and Source-Level Validation",
                  fontsize=16, fontweight="bold")
     save(fig, "Figure_S3")
 
@@ -165,7 +166,7 @@ def repeated_test_distributions() -> None:
         ax.grid(False)
     fig.suptitle("Held-Out Test Performance across 10 Repeated Record-Level Splits",
                  fontsize=16, fontweight="bold")
-    save(fig, "Figure_S5")
+    save(fig, "Figure_S2")
 
 
 def main() -> None:
@@ -180,3 +181,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

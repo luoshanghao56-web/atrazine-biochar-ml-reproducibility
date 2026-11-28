@@ -1,26 +1,54 @@
-# Atrazine adsorption by biochar: complete reproducibility source code
+# Atrazine adsorption by biochar computational materials
 
-This repository contains the complete source code and machine-readable data
-needed to reproduce the revised computational analyses, main figures, and
-supplementary outputs for the atrazine–biochar manuscript.
+This repository contains the archived 190-record benchmark workflow and the
+additional ten-repetition source-grouped validation. The revised manuscript's
+aggregation sensitivity, source-disjoint conformal comparison, and grouped
+SHAP sensitivity require further scripts before the complete second-round
+analysis can be reproduced from one command.
 
-## What this release resolves
+## Scope of this update
 
-The release replaces the earlier abbreviated reproduction workflow.  It uses
-one internally consistent analysis definition for data cleaning, preprocessing,
-Bayesian optimization, repeated and grouped validation, model selection,
-residual diagnostics, split conformal prediction, TreeSHAP, partial dependence,
-and figure/table generation.  No script depends on an author-specific absolute
-file path.
+The update adds the released ID-to-source crosswalk and the ten-repetition
+source-grouped validation to the archived benchmark workflow. All source
+groups in a held-out fold are excluded from training and inner selection.
 
 ## Data
 
-- `data/Table_S1.csv`: the same 190-row, 19-column table presented as Table S1
-  in the Supporting Information. It contains sequential IDs 1–190,
-  `System_ID`, 16 numerical predictors, and experimental `qₑ`.
+- `data/Table_S1.csv`: the 190-row, 20-column executable model table, now
+  including the reviewer-requested `Source` column. Its IDs remain 1–190 in
+  benchmark order, so archived split assignments remain valid. Numerical model
+  fields retain the full precision previously released.
+- `data/Table_S1_display.csv`: the exact numerical strings and precision of
+  the author-supplied D-drive Supporting Information Table S1, with the Source
+  column added and rows grouped by Source and System_ID. Both files use the
+  same stable original ID; displayed rounding is not silently used for model
+  fitting.
 - `src/prepare_dataset.py`: standardizes the three atomic ratios and validates
   record count, experimental-system count, missingness and duplicate predictors.
+- `data/source_crosswalk_190.csv`: links every stable ID to itself (`SI_ID`), its System_ID, and one of 30
+  source-label groups. It serves as a check against `Table_S1.csv`.
+- `documentation/Table_S1_Source_Publications.csv`: source titles and available
+  identifiers. S27 is a book, S29 is a thesis, and S30 remains an unverified
+  workbook title; the 30 labels must not be described as 30 journal articles.
+- `data/original_212.csv` and `data/aggregation_crosswalk_190.csv`: the raw
+  response measurements and full mapping behind the ten averaged profiles.
 - `outputs/data_audit/`: generated atomic-ratio and data-validation audit files.
+
+The 30 groups include the original 25 listed journal articles, additional
+documents, and one source label (S30) with unverified bibliographic identity.
+Source separation therefore tests transfer across workbook source labels;
+it does not establish 30 independently verified journal publications.
+
+To run only the reviewer-requested source-grouped analysis:
+
+```bash
+python src/source_grouped_validation.py
+```
+
+This writes the ten pooled results, their mean and sample SD, fold audit, and
+out-of-fold predictions to `outputs/source_grouped_validation/`. The reported
+XGBoost pooled R2 is -0.506 ± 0.175 (mean ± SD across ten repetitions). The
+matching frozen result files are in `results/source_grouped_validation/`.
 
 The 16 numerical predictors are `Temp`, `t_res`, `SSA`, `TPV`, `APD`, `C`, `H`,
 `O`, `N`, `H/C`, `O/C`, `(O+N)/C`, `C0`, `Dose`, `pH`, and `t`. No categorical
@@ -32,6 +60,9 @@ predictor or one-hot encoding is used.
    released 190-record model-development dataset.
 2. `model_validation.py`: RF, XGBoost, GBR and LightGBM comparison using ten
    repeated record-level 8:2 splits and ten System_ID-disjoint splits.
+   `source_grouped_validation.py`: ten complete source-disjoint five-fold
+   repetitions, with inner model selection restricted to each outer training
+   fold. It saves pooled out-of-fold metrics and a no-overlap fit audit.
 3. `record_level_analysis.py`: five-fold OOF training predictions, held-out test
    predictions, residual diagnostics, record-level split conformal calculations,
    and Figures 1–3.
@@ -41,9 +72,8 @@ predictor or one-hot encoding is used.
    standard and uncertainty-scaled split conformal prediction.
 6. `shap_stability.py`: TreeSHAP importance and rank stability across ten
    training subsets using a fixed final XGBoost configuration.
-7. `supplementary_figures.py`: Figures S1, S2, S3 and S5. Figure S4 is created
-   by `shap_stability.py`, giving exactly the five figures in the Supporting
-   Information.
+7. `supplementary_figures.py`: archived supplementary plots and a three-panel
+   Figure S3 covering record-, System_ID-, and source-grouped validation.
 8. `export_tables.py`: machine-readable main and supplementary tables.
 
 ## Leakage control and model selection
@@ -86,7 +116,7 @@ Create and activate a clean environment, then install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Run the complete publication workflow:
+Run the available benchmark and source-grouped workflows:
 
 ```bash
 python run_full_analysis.py --n-iter 100
@@ -130,6 +160,19 @@ contains the frozen validation, conformal, prediction, SHAP and PDP outputs.
 These files are kept separate from `outputs/`, so a clean execution does not
 silently reuse them as checkpoints.
 
+The source-grouped analysis can also be run alone:
+
+```bash
+python src/source_grouped_validation.py
+```
+
+For a short software check, use `--repetitions 1 --families XGBoost`; this
+does not reproduce the reported ten-repetition mean and SD. The full run
+should yield XGBoost pooled R² −0.506 ± 0.175 and RMSE 33.93 ± 2.03 mg/g
+(mean ± sample SD across repetitions). Compare the generated `by_repeat.csv`
+with Supporting Information Table S7 before citing the repository as a
+reproduction of that analysis.
+
 ## Interpretation limits
 
 Record-level performance describes interpolation within literature-represented
@@ -137,3 +180,4 @@ domains.  Lower performance under System_ID grouping is reported as a
 limitation rather than hidden.  SHAP and PDP results describe associations
 learned by the model and do not establish causal adsorption mechanisms or
 experimentally verified optima.
+

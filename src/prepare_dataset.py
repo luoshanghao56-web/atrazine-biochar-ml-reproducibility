@@ -1,9 +1,10 @@
 """Validate the released Table S1 and prepare its numerical model matrix.
 
-The public data folder contains only the 190-row, 19-column Table S1 shown in
-the Supporting Information.  Display labels and units are converted to short
-internal names in memory; the released CSV is never overwritten by this
-script.  Atomic ratios are recalculated from C, H, O and N before modeling.
+The public data folder contains the 190-row, 20-column modeling
+table with reviewer-requested Source labels. The author-supplied display
+values are retained separately in data/Table_S1_display.csv. Display
+labels and units are converted to short internal names in memory; the CSV is
+never overwritten. Atomic ratios are recalculated from C, H, O and N.
 """
 
 from __future__ import annotations
@@ -45,7 +46,7 @@ PUBLIC_TO_INTERNAL = {
 }
 
 PUBLIC_COLUMNS = [
-    "ID", "System ID", "Temp (°C)", "t_res (h)", "SSA (m² g⁻¹)",
+    "ID", "Source", "System ID", "Temp (°C)", "t_res (h)", "SSA (m² g⁻¹)",
     "TPV (cm³ g⁻¹)", "APD (nm)", "C (%)", "H (%)", "O (%)", "N (%)",
     "H/C", "O/C", "(O+N)/C", "C₀ (mg L⁻¹)", "Dose (mg)", "pH",
     "t (h)", "qₑ (mg g⁻¹)",
@@ -56,13 +57,15 @@ def load_released_dataset() -> pd.DataFrame:
     frame = pd.read_csv(DATA, encoding="utf-8-sig")
     if frame.columns.tolist() != PUBLIC_COLUMNS:
         raise ValueError(
-            "Table_S1.csv columns or order differ from Supporting Information Table S1"
+            "Archived Table_S1.csv columns or order differ from the repository schema"
         )
     frame = frame.rename(columns=PUBLIC_TO_INTERNAL)
-    required = ["ID", "System_ID", *FEATURES, TARGET]
+    required = ["ID", "Source", "System_ID", *FEATURES, TARGET]
     missing = [column for column in required if column not in frame.columns]
     if missing:
         raise ValueError(f"Missing required columns: {missing}")
+    if frame["Source"].isna().any() or frame["Source"].nunique() != 30:
+        raise ValueError("Expected 30 nonmissing source-label groups")
     for column in FEATURES + [TARGET]:
         frame[column] = pd.to_numeric(frame[column], errors="raise")
     return frame
@@ -157,3 +160,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

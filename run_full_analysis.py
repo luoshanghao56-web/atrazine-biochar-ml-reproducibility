@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single entry point for the complete manuscript analysis.
+"""Single entry point for the archived benchmark and source validation.
 
 The publication run uses ``--n-iter 100``: 20 initial random evaluations and
 80 Bayesian-guided evaluations for every model/search.  Existing CSV outputs
@@ -52,6 +52,7 @@ def main() -> None:
         execute("final_xai_conformal.py")
     execute("grouped_conformal_sensitivity.py", "--n-iter", str(args.n_iter))
     execute("shap_stability.py")
+    execute("source_grouped_validation.py")
     execute("supplementary_figures.py")
     execute("export_tables.py")
     execute("create_release_manifest.py")
@@ -63,3 +64,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
