@@ -53,6 +53,7 @@ def main() -> None:
     execute("grouped_conformal_sensitivity.py", "--n-iter", str(args.n_iter))
     execute("shap_stability.py")
     execute("source_grouped_validation.py")
+    execute("aggregation_sensitivity.py")
     execute("supplementary_figures.py")
     execute("export_tables.py")
     execute("create_release_manifest.py")

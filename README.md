@@ -1,16 +1,17 @@
 # Atrazine adsorption by biochar computational materials
 
-This repository contains the archived 190-record benchmark workflow and the
-additional ten-repetition source-grouped validation. The revised manuscript's
-aggregation sensitivity, source-disjoint conformal comparison, and grouped
-SHAP sensitivity require further scripts before the complete second-round
+This repository contains the archived 190-record benchmark workflow, the
+ten-repetition source-grouped validation, and the paired 212-versus-190
+aggregation sensitivity analysis. Source-disjoint conformal comparison and
+grouped SHAP sensitivity require further scripts before every second-round
 analysis can be reproduced from one command.
 
 ## Scope of this update
 
-The update adds the released ID-to-source crosswalk and the ten-repetition
-source-grouped validation to the archived benchmark workflow. All source
-groups in a held-out fold are excluded from training and inner selection.
+The update adds the released ID-to-source crosswalk, ten-repetition
+source-grouped validation, and aggregation sensitivity analysis to the
+archived benchmark workflow. All source groups in a held-out fold are
+excluded from training and inner selection.
 
 ## Data
 
@@ -54,6 +55,17 @@ The 16 numerical predictors are `Temp`, `t_res`, `SSA`, `TPV`, `APD`, `C`, `H`,
 `O`, `N`, `H/C`, `O/C`, `(O+N)/C`, `C0`, `Dose`, `pH`, and `t`. No categorical
 predictor or one-hot encoding is used.
 
+To reproduce Supporting Information Table S8, run:
+
+```bash
+python src/aggregation_sensitivity.py
+```
+
+The default runs the first two complete source-grouped five-fold repetitions.
+Both training arms predict the same 212 individual measurements from held-out
+sources. Results are written to `outputs/aggregation_sensitivity/` and frozen
+copies are in `results/aggregation_sensitivity/`.
+
 ## Analysis workflow
 
 1. `prepare_dataset.py`: validation and atomic-ratio standardization of the
@@ -63,6 +75,9 @@ predictor or one-hot encoding is used.
    `source_grouped_validation.py`: ten complete source-disjoint five-fold
    repetitions, with inner model selection restricted to each outer training
    fold. It saves pooled out-of-fold metrics and a no-overlap fit audit.
+   `aggregation_sensitivity.py`: paired original-212 and revised-190 training
+   pools evaluated on the same held-out original measurements in the first two
+   source-grouped repetitions (Supporting Information Table S8).
 3. `record_level_analysis.py`: five-fold OOF training predictions, held-out test
    predictions, residual diagnostics, record-level split conformal calculations,
    and Figures 1–3.
@@ -116,7 +131,7 @@ Create and activate a clean environment, then install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Run the available benchmark and source-grouped workflows:
+Run the available benchmark, source-grouped, and aggregation workflows:
 
 ```bash
 python run_full_analysis.py --n-iter 100
@@ -153,6 +168,8 @@ python -m unittest discover -s tests -v
 - `outputs/main_figures/`: Figures 1–6 in PNG and PDF formats.
 - `outputs/supplementary_figures/`: supplementary figures in PNG and PDF.
 - `outputs/tables/`: machine-readable Tables S2–S6 and manuscript tables.
+- `outputs/aggregation_sensitivity/`: paired Table S8 metrics, predictions,
+  and fold-level fit audit.
 
 `figures/main/` contains Figures 1–6, and `figures/supplementary/` contains
 exactly Figures S1–S5 from the current Supporting Information. `results/`
